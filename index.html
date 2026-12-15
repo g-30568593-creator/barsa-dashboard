@@ -1,179 +1,67 @@
-<!DOCTYPE html>
-<html lang="ms">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Unit Kokurikulum | SK Bandar Seri Alam</title>
-<style>
-:root{--bg:#f3f5fb;--card:#fff;--text:#1f2430;--muted:#5d6577;--pri:#1349a8;--pri2:#0d3a8a;--acc:#ffc400;--line:#e0e5f0;--head:#7a1022;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12141c;--card:#1b1e29;--text:#f1f2f6;--muted:#a4abbd;--pri:#7fa8ff;--pri2:#2f5fc4;--acc:#ffc400;--line:#2e3344;--head:#4d0a16;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#12141c;--card:#1b1e29;--text:#f1f2f6;--muted:#a4abbd;--pri:#7fa8ff;--pri2:#2f5fc4;--acc:#ffc400;--line:#2e3344;--head:#4d0a16;color-scheme:dark}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-a{color:var(--pri)}
-header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--head);color:#fff;border-bottom:4px solid var(--acc)}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--head);z-index:30}
-.bar{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:10px 16px}
-.brand{font-weight:700;color:#fff;text-decoration:none;font-size:1rem;line-height:1.2}
-.brand small{display:block;font-weight:400;opacity:.8;font-size:.75rem}
-#tog{display:none}
-.burger{cursor:pointer;font-size:1.6rem;color:#fff;padding:4px 8px;user-select:none}
-nav{display:none;background:var(--head);border-top:1px solid rgba(255,255,255,.15)}
-#tog:checked~nav{display:block}
-nav a{display:block;color:#fff;text-decoration:none;padding:12px 18px;border-bottom:1px solid rgba(255,255,255,.1)}
-nav a:hover{background:rgba(255,255,255,.1)}
-@media(min-width:900px){.burger{display:none}nav{display:flex!important;flex-wrap:wrap;gap:2px;border:0;position:absolute;right:12px;top:6px;max-width:760px;justify-content:flex-end;background:none}nav a{padding:6px 9px;border:0;font-size:.82rem;border-radius:6px}.bar{min-height:58px}}
-.hero{background:linear-gradient(135deg,var(--head) 0%,var(--head) 45%,var(--pri2) 100%);color:#fff;text-align:center;padding:56px 18px 64px;border-bottom:6px solid var(--acc)}
-.hero h1{margin:0 0 8px;font-size:clamp(1.6rem,6vw,2.6rem);line-height:1.2}
-.hero p{margin:0 auto 20px;max-width:640px;opacity:.92}
-.btn{display:inline-block;background:var(--acc);color:#1d1600;font-weight:700;text-decoration:none;padding:11px 22px;border-radius:999px;margin:4px}
-.btn.alt{background:transparent;color:#fff;border:2px solid #fff}
-main{max-width:1100px;margin:auto;padding:0 16px 40px}
-section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 18px;margin-top:20px}
-h2{margin:0 0 14px;font-size:1.35rem;color:var(--pri);border-left:5px solid var(--acc);padding-left:10px}
-.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
-.stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
-.stat{border-top:4px solid var(--acc)}.stat b{display:block;font-size:1.9rem;color:var(--pri)}
-.stat span{color:var(--muted);font-size:.9rem}
-.wrap{overflow-x:auto;max-width:100%}
-table{border-collapse:collapse;width:100%;min-width:520px;font-size:.93rem}
-th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-th{background:var(--pri2);color:#fff;font-size:.8rem;text-transform:uppercase;letter-spacing:.03em}
-.files{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.files a{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;background:var(--bg)}
-.files a:hover{border-color:var(--pri)}
-.tag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.78rem;font-weight:600;color:#fff}
-.merah{background:#d33}.biru{background:#1f6feb}.hijau{background:#1a9a4a}.kuning{background:#d19a00}
-.note{color:var(--muted);font-size:.85rem;margin-top:10px}
-details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:10px;background:var(--bg)}
-summary{cursor:pointer;font-weight:600}
-footer{background:var(--head);color:#fff;border-top:5px solid var(--acc);text-align:center;padding:22px 16px calc(22px + env(safe-area-inset-bottom,0px));font-size:.9rem}
-</style>
-</head>
-<body>
-<header class="top">
-<div class="bar">
-<a class="brand" href="#utama">Unit Kokurikulum<small>SK Bandar Seri Alam</small></a>
-<label class="burger" for="tog" aria-label="Menu">&#9776;</label>
-</div>
-<input type="checkbox" id="tog">
-<nav onclick="document.getElementById('tog').checked=false">
-<a href="#utama">Utama</a><a href="#pencapaian">Pencapaian</a><a href="#onepage">One Page Report</a><a href="#fail">Fail Unit</a><a href="#perjumpaan">Laporan Perjumpaan</a><a href="#ahli">Ahli Unit</a><a href="#sukan">Rumah Sukan</a><a href="#pertandingan">Pertandingan Luar</a><a href="#takwim">Takwim</a><a href="#hubungi">Hubungi</a>
-</nav>
+<!doctype html>
+<html lang="ms"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kokurikulum SK Bandar Seri Alam (BARSA)</title>
+<meta name="description" content="Portal pengurusan kokurikulum Sekolah Kebangsaan Bandar Seri Alam, Johor.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head><body>
+<header class="nav" id="nav">
+  <a class="brand" href="#utama"><b>BARSA</b><span>Kokurikulum</span></a>
+  <nav class="quick"><a href="#statistik">Statistik</a><a href="#pencapaian">Pencapaian</a><a href="#galeri">Galeri</a><a href="#dokumentasi">Dokumentasi</a></nav>
+  <button id="menuBtn" aria-expanded="false" aria-controls="mega">Menu</button>
+  <nav class="mega" id="mega" hidden aria-label="Menu utama"></nav>
 </header>
-
-<div class="hero" id="utama">
-<h1>Unit Kokurikulum<br>SK Bandar Seri Alam</h1>
-<p>Memupuk bakat, disiplin dan semangat berpasukan murid melalui aktiviti persatuan, kelab, sukan dan badan beruniform.</p>
-<a class="btn" href="#pencapaian">Lihat Pencapaian</a><a class="btn alt" href="#takwim">Takwim Aktiviti</a>
-</div>
-
 <main>
-<section id="pencapaian">
-<h2>Info Pencapaian Murid Kokurikulum</h2>
-<div class="grid">
-<div class="stat"><b>12</b><span>Johan / Naib Johan</span></div>
-<div class="stat"><b>25</b><span>Pingat Kategori Daerah</span></div>
-<div class="stat"><b>8</b><span>Pingat Kategori Negeri</span></div>
-<div class="stat"><b>3</b><span>Peringkat Kebangsaan</span></div>
-</div>
-<div class="wrap" style="margin-top:14px"><table>
-<tr><th>Murid</th><th>Pertandingan</th><th>Peringkat</th><th>Pencapaian</th></tr>
-<tr><td>[Nama Murid]</td><td>[Nama Pertandingan]</td><td>Daerah</td><td>Johan</td></tr>
-<tr><td>[Nama Murid]</td><td>[Nama Pertandingan]</td><td>Negeri</td><td>Naib Johan</td></tr>
-<tr><td>[Nama Murid]</td><td>[Nama Pertandingan]</td><td>Kebangsaan</td><td>Pingat Gangsa</td></tr>
-</table></div>
-<p class="note">* Data contoh. Sila gantikan dengan data sebenar sekolah.</p>
+<section class="hero" id="utama">
+  <div class="hero-in">
+    <p class="eyebrow">Sekolah Kebangsaan Bandar Seri Alam · Johor</p>
+    <h1>KOKURIKULUM<br>SK BANDAR SERI ALAM</h1>
+    <p class="sub"><em>Membina Potensi, Mencipta Kecemerlangan.</em></p>
+    <p class="lead">Portal pengurusan unit beruniform, kelab, sukan dan program pembangunan murid — teratur, telus dan mudah diakses oleh guru, ibu bapa dan pengunjung.</p>
+    <div class="cta"><a class="btn gold" href="#beruniform">Terokai Kokurikulum</a><a class="btn ghost" href="#pencapaian">Lihat Pencapaian</a></div>
+  </div>
 </section>
+<section class="strip" id="ringkasan"><div class="wrap kpis" id="kpis"></div><p class="wrap note">Data contoh — angka sebenar akan dipaparkan selepas sambungan data disediakan.</p></section>
 
-<section id="onepage">
-<h2>One Page Report</h2>
-<p>Ringkasan satu muka surat aktiviti dan pencapaian Unit Kokurikulum bagi setiap bulan/tahun.</p>
-<ul class="files">
-<li><a href="#">&#128196; One Page Report Jan – Mac 2026</a></li>
-<li><a href="#">&#128196; One Page Report Apr – Jun 2026</a></li>
-<li><a href="#">&#128196; One Page Report Jul – Sep 2026</a></li>
-</ul>
-</section>
+<section class="wrap sec"><h2>Aktiviti Pilihan</h2><div class="feat" id="feat"></div></section>
+<section class="wrap sec"><h2>Hebahan Terkini</h2><ul class="news" id="news"></ul></section>
 
-<section id="fail">
-<h2>Fail Unit Kokurikulum</h2>
-<ul class="files">
-<li><a href="#">&#128193; Fail Meja Unit Kokurikulum</a></li>
-<li><a href="#">&#128193; Fail Kelab &amp; Persatuan</a></li>
-<li><a href="#">&#128193; Fail Badan Beruniform</a></li>
-<li><a href="#">&#128193; Fail Sukan &amp; Permainan</a></li>
-<li><a href="#">&#128193; Surat Pekeliling &amp; Panduan</a></li>
-<li><a href="#">&#128193; Borang &amp; Templat</a></li>
-</ul>
-<p class="note">Pautkan setiap kad ke fail PDF atau Google Drive sekolah.</p>
-</section>
+<section class="wrap sec" id="pengurusan"><h2>Pengurusan Kokurikulum</h2><p class="muted">Maklumat murid individu tidak dipaparkan secara umum.</p><div class="grid3" id="mgmt"></div></section>
 
-<section id="perjumpaan">
-<h2>Laporan Perjumpaan</h2>
-<div class="wrap"><table>
-<tr><th>Bil.</th><th>Tarikh</th><th>Unit / Kelab</th><th>Aktiviti</th><th>Laporan</th></tr>
-<tr><td>1</td><td>[Tarikh]</td><td>[Nama Unit]</td><td>[Aktiviti]</td><td><a href="#">Muat turun</a></td></tr>
-<tr><td>2</td><td>[Tarikh]</td><td>[Nama Unit]</td><td>[Aktiviti]</td><td><a href="#">Muat turun</a></td></tr>
-<tr><td>3</td><td>[Tarikh]</td><td>[Nama Unit]</td><td>[Aktiviti]</td><td><a href="#">Muat turun</a></td></tr>
-</table></div>
-</section>
+<section class="dark"><div class="wrap sec" id="unit">
+  <h2 id="beruniform">Unit Beruniform</h2><div class="grid3" id="uniformed"></div>
+  <h2 id="kelab">Kelab & Persatuan</h2><div class="chips" id="clubs"></div>
+  <h2 id="sukan">Sukan & Permainan</h2><div class="chips" id="sports"></div>
+  <p class="note">Nama kelab/sukan ialah tempat letak. Setiap unit menyokong: logo, guru penasihat, bilangan ahli, aktiviti, pencapaian, dokumentasi.</p>
+</div></section>
 
-<section id="ahli">
-<h2>Nama Ahli Unit</h2>
-<div class="wrap"><table>
-<tr><th>Jawatan</th><th>Nama</th></tr>
-<tr><td>Penolong Kanan Kokurikulum</td><td>[Nama]</td></tr>
-<tr><td>Guru Penyelaras Kokurikulum</td><td>[Nama]</td></tr>
-<tr><td>Setiausaha</td><td>[Nama]</td></tr>
-<tr><td>Bendahari</td><td>[Nama]</td></tr>
-<tr><td>Guru Badan Beruniform</td><td>[Nama]</td></tr>
-<tr><td>Guru Kelab &amp; Persatuan</td><td>[Nama]</td></tr>
-<tr><td>Guru Sukan &amp; Permainan</td><td>[Nama]</td></tr>
-</table></div>
-</section>
+<section class="wrap sec" id="m1s"><h2>1 Murid 1 Sukan</h2><p class="muted">Setiap murid menyertai sekurang-kurangnya satu sukan. Carta bawah akan disambung ke Google Sheets (tab 04 KEAHLIAN MURID).</p><div class="bars" id="c-m1s"></div></section>
 
-<section id="sukan">
-<h2>Laporan Rumah Sukan</h2>
-<div class="wrap"><table>
-<tr><th>Rumah Sukan</th><th>Guru Rumah</th><th>Mata Terkumpul</th><th>Laporan</th></tr>
-<tr><td><span class="tag merah">Merah</span></td><td>[Nama]</td><td>0</td><td><a href="#">Muat turun</a></td></tr>
-<tr><td><span class="tag biru">Biru</span></td><td>[Nama]</td><td>0</td><td><a href="#">Muat turun</a></td></tr>
-<tr><td><span class="tag hijau">Hijau</span></td><td>[Nama]</td><td>0</td><td><a href="#">Muat turun</a></td></tr>
-<tr><td><span class="tag kuning">Kuning</span></td><td>[Nama]</td><td>0</td><td><a href="#">Muat turun</a></td></tr>
-</table></div>
-<p class="note">* Sila ubah nama dan warna rumah sukan mengikut sekolah.</p>
-</section>
+<section class="wrap sec" id="rumah"><h2>Rumah Sukan</h2><div class="houses" id="houses"></div></section>
 
-<section id="pertandingan">
-<h2>Daftar Pertandingan Luar</h2>
-<div class="wrap"><table>
-<tr><th>Tarikh</th><th>Pertandingan</th><th>Penganjur</th><th>Peringkat</th><th>Peserta</th><th>Keputusan</th></tr>
-<tr><td>[Tarikh]</td><td>[Nama Pertandingan]</td><td>[Penganjur]</td><td>Daerah</td><td>[Nama]</td><td>[Keputusan]</td></tr>
-<tr><td>[Tarikh]</td><td>[Nama Pertandingan]</td><td>[Penganjur]</td><td>Negeri</td><td>[Nama]</td><td>[Keputusan]</td></tr>
-</table></div>
-</section>
+<section class="wrap sec" id="takwim"><h2>Takwim Kokurikulum</h2>
+  <div class="cal-h"><button id="prev" aria-label="Bulan sebelum">‹</button><strong id="calTitle"></strong><button id="next" aria-label="Bulan seterusnya">›</button></div>
+  <div class="cal" id="cal"></div><p class="note">Acara contoh. Sambungan: tab 06 TAKWIM / Google Calendar.</p></section>
 
-<section id="takwim">
-<h2>Takwim Kokurikulum</h2>
-<details open><summary>Januari – Mac</summary><p>Pendaftaran keahlian, pemilihan AJK, perjumpaan pertama unit beruniform, kelab &amp; sukan.</p></details>
-<details><summary>April – Jun</summary><p>Kejohanan Sukan Tahunan, perkhemahan unit beruniform, pertandingan peringkat daerah.</p></details>
-<details><summary>Julai – September</summary><p>Pertandingan peringkat negeri, hari penyampaian anugerah, aktiviti kelab &amp; persatuan.</p></details>
-<details><summary>Oktober – Disember</summary><p>Penilaian aktiviti, laporan tahunan, pengurusan fail dan perancangan tahun hadapan.</p></details>
-<p class="note">* Tarikh sebenar akan dikemas kini oleh Unit Kokurikulum.</p>
-</section>
+<section class="wrap sec" id="statistik"><h2>Statistik Kokurikulum</h2>
+  <div class="grid3"><div class="panel"><h3>Jantina</h3><div id="c-gender"></div></div><div class="panel"><h3>Keahlian mengikut komponen</h3><div id="c-unit"></div></div><div class="panel"><h3>Keahlian Rumah Sukan</h3><div id="c-house"></div></div></div>
+  <div class="grid2"><div class="panel"><h3>Murid mengikut tahun</h3><div class="bars" id="c-class"></div></div><div class="panel"><h3>Kehadiran (%) — trend</h3><div id="c-att"></div></div></div>
+  <div class="panel looker" id="looker"></div></section>
 
-<section id="hubungi">
-<h2>Hubungi Kami</h2>
-<p><strong>Unit Kokurikulum<br>Sekolah Kebangsaan Bandar Seri Alam</strong><br>
-Jalan Rimbun, Seri Alam,<br>81750 Masai, Johor Bahru, Johor.</p>
-<p>&#128222; Telefon: [No. telefon sekolah]<br>&#9993; E-mel: [E-mel sekolah]</p>
-<a class="btn" href="https://www.google.com/maps/search/?api=1&query=Sekolah+Kebangsaan+Bandar+Seri+Alam+Masai+Johor+Bahru" target="_blank" rel="noopener">Lihat di Peta</a>
-</section>
+<section class="dark"><div class="wrap sec" id="pencapaian"><h2>Pencapaian Sekolah</h2><div class="ach" id="ach"></div></div></section>
+
+<section class="wrap sec" id="galeri"><p class="eyebrow">Galeri Kokurikulum</p><h2 class="big">GALERI ARENA</h2><p class="sub dk"><em>Merakam Aksi, Mengabadikan Kecemerlangan.</em></p>
+  <div class="filters"><div id="fCat"></div><select id="fYear" aria-label="Tahun"></select></div><div class="masonry" id="gal"></div></section>
+
+<section class="wrap sec" id="dokumentasi"><h2>Dokumentasi & OPR</h2><div class="chips" id="docs"></div>
+  <p class="muted">Templat Canva OPR setiap unit kekal digunakan. Guru hanya menghantar pautan PDF siap. <b>Akses terhad guru.</b></p>
+  <button class="btn gold" id="oprBtn">Hantar Pautan OPR</button>
+  <div class="tbl"><table><thead><tr><th>Unit</th><th>Aktiviti</th><th>Pautan PDF</th><th>Status Penghantaran</th><th>Status Semakan</th></tr></thead><tbody id="opr"></tbody></table></div></section>
 </main>
-
-<footer>&copy; 2026 Unit Kokurikulum, SK Bandar Seri Alam. Hak cipta terpelihara.</footer>
-</body>
-</html>
+<footer><b>SK Bandar Seri Alam</b><span>Jalan Rimbun, Seri Alam, 81750 Masai, Johor Bahru</span><span id="mode"></span></footer>
+<dialog id="lb"><button id="lbX" aria-label="Tutup">×</button><div id="lbImg"></div><p id="lbCap"></p></dialog>
+<div id="toast" role="status"></div>
+<script src="js/data.js"></script><script src="js/app.js"></script>
+</body></html>
