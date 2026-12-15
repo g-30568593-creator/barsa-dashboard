@@ -1,3 +1,7 @@
+<img width="2560" height="1440" alt="photo_2026-12-14_18-41-31" src="https://github.com/user-attachments/assets/92726bc9-8a93-449d-9d87-3d0cb667606b" />
+<img width="2560" height="1440" alt="photo_2026-12-14_18-40-11" src="https://github.com/user-attachments/assets/d457128e-9d44-49a9-a5e4-c56127353f6f" />
+<img width="2560" height="1440" alt="photo_2026-12-14_18-41-18" src="https://github.com/user-attachments/assets/8e2076b3-d50d-4b66-be10-dc08c65487fa" />
+<img width="2339" height="2046" alt="LOGO SK-Bandar-Seri-Alam-1 (1)" src="https://github.com/user-attachments/assets/ef0dbaac-a053-428d-9643-92f81774bb03" />
 # Portal Kokurikulum SK Bandar Seri Alam (BARSA)
 HTML + CSS + JavaScript biasa (tiada proses *build*). Semua data dalam `js/data.js` ialah **data contoh**, bukan statistik rasmi.
 
